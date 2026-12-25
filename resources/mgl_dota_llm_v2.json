@@ -1,0 +1,221 @@
+{
+  "dataset": "DOTA",
+  "labels": [
+    {
+      "name": "large-vehicle",
+      "superordinate": "heavy road vehicle",
+      "alternatives": [
+        "overhead view of a long rectangular cargo truck on a road",
+        "semi-trailer truck with long white or colored container",
+        "bus parked in a transit depot or driving along a highway",
+        "heavy freight lorry casting a long rectangular shadow",
+        "articulated tractor-trailer vehicle in an industrial yard",
+        "long coach bus on an urban avenue",
+        "delivery box truck parked near a warehouse loading dock",
+        "row of parked heavy commercial trucks at a logistics hub",
+        "oversized flatbed or tanker truck viewed from above"
+      ]
+    },
+    {
+      "name": "swimming-pool",
+      "superordinate": "outdoor water pool",
+      "alternatives": [
+        "bright cyan rectangular swimming pool beside a house or hotel",
+        "light-blue chlorinated pool surrounded by a white or concrete deck",
+        "kidney-shaped backyard swimming pool with clear turquoise water",
+        "outdoor lap pool with lane lines inside a sports complex",
+        "resort swimming pool cluster bordered by patios and umbrellas",
+        "small turquoise rectangular water basin next to residential roofs",
+        "bright blue rooftop or courtyard swimming pool viewed from above",
+        "man-made blue recreational pool distinct from dark natural rivers",
+        "clear aqua-blue swimming pool bordered by crisp straight edges"
+      ]
+    },
+    {
+      "name": "helicopter",
+      "superordinate": "rotorcraft aircraft",
+      "alternatives": [
+        "compact helicopter with cross-shaped overhead main rotor blades",
+        "rotorcraft parked on a circular helipad marked with letter H",
+        "small aircraft with slender tail boom and no wide fixed wings",
+        "helicopter with narrow fuselage and spinning rotor disk shadow",
+        "military or rescue chopper parked on an airfield concrete pad",
+        "twin-blade or four-blade helicopter seen straight from above",
+        "compact rotorcraft distinct from wide swept-wing airplanes",
+        "helicopter landing on a rooftop or hospital helipad",
+        "utility helicopter with long tail rotor boom beside taxiway"
+      ]
+    },
+    {
+      "name": "bridge",
+      "superordinate": "transport bridge structure",
+      "alternatives": [
+        "straight road bridge spanning across a dark river or canal",
+        "railway bridge with parallel tracks crossing over water",
+        "multi-lane highway bridge with support piers over a waterway",
+        "long concrete bridge deck connecting two opposite riverbanks",
+        "suspension or cable-stayed bridge casting shadow on water",
+        "arched river crossing bridge flanked by green embankments",
+        "narrow pedestrian or rural bridge over a stream",
+        "over-water bridge carrying marked traffic lanes"
+      ]
+    },
+    {
+      "name": "airplane",
+      "superordinate": "fixed-wing aircraft",
+      "alternatives": [
+        "commercial airliner with wide swept fixed wings and tailplane",
+        "white fixed-wing airplane parked at an airport terminal gate",
+        "jet aircraft taxiing along a paved airport apron or runway",
+        "cross-shaped airplane silhouette with fuselage and broad wings",
+        "passenger aeroplane parked beside jet bridges at an airport",
+        "small propeller plane parked in rows on an airfield tarmac",
+        "large cargo aircraft with high wings and four engine nacelles",
+        "fixed-wing airplane casting a crisp wing shadow on tarmac",
+        "row of white jetliners parked along an aviation ramp"
+      ]
+    },
+    {
+      "name": "ship",
+      "superordinate": "maritime watercraft",
+      "alternatives": [
+        "cargo ship moored along a concrete harbor pier",
+        "elongated container vessel with colored stacked deck boxes",
+        "large steel boat sailing across dark water leaving a white wake",
+        "oil tanker ship with flat deck pipelines and rear bridge",
+        "small motorboat or fishing vessel docked in a marina slip",
+        "cruise ship or ferry docked at a coastal port terminal",
+        "pointed-bow watercraft floating on dark blue sea or river",
+        "barge or tugboat moored side by side in a shipping channel"
+      ]
+    },
+    {
+      "name": "soccer-ball-field",
+      "superordinate": "rectangular sports field",
+      "alternatives": [
+        "rectangular green grass soccer field with white boundary lines",
+        "football pitch with center circle and rectangular penalty boxes",
+        "outdoor turf soccer pitch without an encircling oval running track",
+        "striped green football field with white goal lines and halfway line",
+        "synthetic turf soccer field next to school or park buildings",
+        "rectangular football field distinct from oval ground track fields",
+        "community soccer pitch with goalposts visible at both short ends",
+        "multi-pitch sports complex of rectangular green soccer fields"
+      ]
+    },
+    {
+      "name": "basketball-court",
+      "superordinate": "outdoor hardcourt sports court",
+      "alternatives": [
+        "compact rectangular basketball court with two painted key areas",
+        "outdoor hardcourt with center circle and semicircular three-point arcs",
+        "blue-and-red or green basketball court with backboard posts at ends",
+        "pair of adjacent rectangular basketball courts with no central net",
+        "schoolyard basketball court distinct from lined tennis courts",
+        "painted outdoor basketball court bordered by narrow concrete aprons",
+        "rectangular streetball court with circular paint keys and baseline hoops",
+        "multi-court cluster of colorful hard-surface basketball courts",
+        "compact sports court lacking tennis double sidelines and center net"
+      ]
+    },
+    {
+      "name": "ground-track-field",
+      "superordinate": "open oval athletics track",
+      "alternatives": [
+        "open outdoor oval reddish-brown running track with green infield",
+        "athletics track field with parallel straight lanes and curved bends",
+        "terracotta or brick-red oval track surrounding a green turf pitch",
+        "school running track without fully enclosed stadium grandstand roof",
+        "outdoor stadium-free oval track next to campus buildings and trees",
+        "oval athletics field distinct from bare rectangular soccer pitches",
+        "blue or red synthetic running track oval with curved lane markings",
+        "open-air track and field complex with straight sprint chute",
+        "oval loop track distinct from fan-shaped dirt baseball diamonds"
+      ]
+    },
+    {
+      "name": "small-vehicle",
+      "superordinate": "passenger car",
+      "alternatives": [
+        "tiny rectangular passenger car parked neatly in a parking lot",
+        "sedan or hatchback driving along a marked asphalt road lane",
+        "row of compact white, silver, and dark cars along a street",
+        "small private automobile parked in a residential driveway",
+        "compact SUV or minivan parked perpendicularly in angled stalls",
+        "dense cluster of tiny parked cars outside a shopping center",
+        "small passenger vehicle much shorter than buses or cargo trucks",
+        "overhead dot-like car silhouettes aligned along urban curbs"
+      ]
+    },
+    {
+      "name": "harbor",
+      "superordinate": "maritime port dock",
+      "alternatives": [
+        "concrete harbor pier extending into dark water with moored boats",
+        "port basin with parallel wooden or concrete docking jetties",
+        "marina finger piers lined with rows of small parked boats",
+        "cargo wharf with shipping cranes and stacked container yards",
+        "coastal dock area where ships berth along straight quay walls",
+        "sheltered harbor channel flanked by breakwaters and narrow docks",
+        "row of parallel boat slips jutting into river or sea",
+        "maritime quay wall infrastructure connecting land to moored vessels"
+      ]
+    },
+    {
+      "name": "baseball-field",
+      "superordinate": "fan-shaped sports diamond",
+      "alternatives": [
+        "fan-shaped baseball field with quarter-circle outfield fence",
+        "green grass ballfield containing a brown dirt diamond infield",
+        "baseball diamond with white base paths and sandy pitcher mound",
+        "outdoor ballpark with wedge-shaped infield and wide green outfield",
+        "cluster of corner-to-corner youth baseball diamonds in a park",
+        "diamond-shaped dirt infield distinct from oval running tracks",
+        "baseball pitch with backstop arc behind home plate",
+        "athletic baseball field bordered by bleachers and dugout roofs"
+      ]
+    },
+    {
+      "name": "tennis-court",
+      "superordinate": "fenced rectangular net court",
+      "alternatives": [
+        "rectangular tennis court with crisp central white net line",
+        "green or blue tennis court with double sidelines and service boxes",
+        "row of parallel fenced outdoor tennis courts side by side",
+        "clay orange rectangular tennis court with white grid markings",
+        "hardcourt tennis court distinct from basketball court paint keys",
+        "enclosed tennis court pair surrounded by high chain-link fencing",
+        "top-down court divided symmetrically by a thin perpendicular net",
+        "club tennis complex with neatly aligned rectangular green courts"
+      ]
+    },
+    {
+      "name": "roundabout",
+      "superordinate": "circular road junction",
+      "alternatives": [
+        "circular traffic roundabout where multiple asphalt roads converge",
+        "round road intersection surrounding a green landscaped center island",
+        "paved rotary ring road with curved white lane markings",
+        "overhead ring-shaped junction distinct from circular oil tanks",
+        "traffic circle connecting radial urban streets with crosswalks",
+        "annular asphalt roundabout with cars circulating around center",
+        "small painted mini-roundabout inside a residential street grid",
+        "multi-arm highway rotary intersection with curved entry ramps"
+      ]
+    },
+    {
+      "name": "storage-tank",
+      "superordinate": "cylindrical industrial tank",
+      "alternatives": [
+        "white circular oil storage tank viewed straight from above",
+        "cluster of round metallic cylindrical chemical tanks at a refinery",
+        "dome-roofed petroleum tank casting a curved crescent shadow",
+        "grid of identical round gray or white fuel storage silos",
+        "circular industrial reservoir tank surrounded by containment dikes",
+        "round tank with concentric roof rings distinct from road roundabouts",
+        "tank farm facility with dense rows of white cylindrical tanks",
+        "large round steel storage container connected by narrow pipelines"
+      ]
+    }
+  ]
+}

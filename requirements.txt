@@ -1,0 +1,14 @@
+# Versions used for the verified smoke reproduction (Python 3.10.14).
+# Install torch/torchvision from the matching CUDA 11.8 PyTorch index first.
+torch==2.0.1+cu118
+torchvision==0.15.2+cu118
+mmcv==2.0.0
+mmengine==0.10.5
+mmdet==3.3.0
+open-clip-torch==2.30.0
+transformers==4.38.2
+opencv-python==4.10.0.84
+numpy==1.26.3
+scipy==1.14.1
+tensorboard==2.17.1
+pytest==8.4.2

@@ -1,0 +1,37 @@
+{
+  "swimming-pool": {
+    "det_thr_init": 0.12,
+    "det_thr_final": 0.35,
+    "vlm_thr_init": 0.30,
+    "vlm_thr_final": 0.25,
+    "override_vlm_thr_init": 0.55,
+    "override_vlm_thr_final": 0.80
+  },
+  "helicopter": {
+    "det_thr_init": 0.15,
+    "det_thr_final": 0.35,
+    "vlm_thr_init": 0.00,
+    "vlm_thr_final": 0.00,
+    "fg_vlm_thr_init": 0.15,
+    "fg_vlm_thr_final": 0.15,
+    "allow_bg_top": true,
+    "override_vlm_thr_init": 0.55,
+    "override_vlm_thr_final": 0.85
+  },
+  "basketball-court": {
+    "det_thr_init": 0.18,
+    "det_thr_final": 0.32,
+    "vlm_thr_init": 0.25,
+    "vlm_thr_final": 0.15,
+    "override_vlm_thr_init": 0.55,
+    "override_vlm_thr_final": 0.80
+  },
+  "ground-track-field": {
+    "det_thr_init": 0.18,
+    "det_thr_final": 0.30,
+    "vlm_thr_init": 0.20,
+    "vlm_thr_final": 0.05,
+    "override_vlm_thr_init": 0.55,
+    "override_vlm_thr_final": 0.80
+  }
+}

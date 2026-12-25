@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOAR: Semi-Supervised Open-Vocabulary Aerial Object Detection via Dual-Aware Enhanced Prior Denoising</title>
+  <meta name="description" content="SOAR (AAAI 2026): Semi-Supervised Open-Vocabulary Aerial Object Detection via Dual-Aware Enhanced Prior Denoising.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --text: #111827;
+      --text-body: #374151;
+      --text-muted: #6b7280;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --max-w: 960px;
+      --narrow-w: 780px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text-body);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Sticky top navigation */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .topnav-brand {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .topnav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .topnav-links a { color: var(--text-muted); transition: color 0.15s; }
+    .topnav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 60px 24px 36px;
+      text-align: center;
+    }
+    .venue-tag {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(28px, 4.2vw, 44px);
+      font-weight: 600;
+      line-height: 1.18;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin: 0 auto 20px;
+      max-width: 860px;
+    }
+    .authors {
+      font-size: 16px;
+      color: var(--text);
+      line-height: 1.75;
+      margin: 0 auto 8px;
+      max-width: 780px;
+    }
+    .authors span { white-space: nowrap; }
+    .authors sup { font-size: 11px; color: var(--text-muted); margin-left: 1px; }
+    .affiliations {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin: 0 auto 28px;
+      max-width: 780px;
+    }
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover {
+      background: var(--bg-alt);
+      border-color: #9ca3af;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--text);
+      border-color: var(--text);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: #1f2937;
+      border-color: #1f2937;
+      color: #ffffff;
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 24px;
+      border-top: 1px solid var(--border);
+    }
+    section.alt { background: var(--bg-alt); }
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+    .narrow {
+      max-width: var(--narrow-w);
+      margin: 0 auto;
+    }
+    h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.015em;
+      margin: 0 0 18px;
+    }
+    h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 28px 0 12px;
+    }
+    p { margin: 0 0 14px; }
+    p:last-child { margin-bottom: 0; }
+
+    /* Figures */
+    figure {
+      margin: 28px 0 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 4px;
+    }
+    figure.compact img { max-width: 680px; }
+    figcaption {
+      margin-top: 14px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+    figcaption strong { color: var(--text); }
+
+    /* Highlight cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 8px;
+    }
+    .card p {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-body);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: center;
+    }
+    thead th {
+      background: var(--bg-alt);
+      color: var(--text);
+      font-weight: 600;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    th:first-child, td:first-child { text-align: left; }
+    tr.highlight td {
+      background: var(--accent-soft);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .table-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* Ablation side-by-side */
+    .ablation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    /* BibTeX */
+    .bib-box {
+      position: relative;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-top: 14px;
+    }
+    .bib-box pre {
+      margin: 0;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text);
+      overflow-x: auto;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--bg-alt); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="topnav-brand" href="#">SOAR</a>
+    <div class="topnav-links">
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#visualizations">Visualizations</a>
+      <a href="#citation">Citation</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="venue-tag">AAAI 2026 &middot; pp. 7332&ndash;7340</div>
+  <h1>SOAR: Semi-Supervised Open-Vocabulary Aerial Object Detection via Dual-Aware Enhanced Prior Denoising</h1>
+  <div class="authors">
+    <span>Xu Liu<sup>1,2</sup>,</span>
+    <span>Yihong Huang<sup>1,2</sup>,</span>
+    <span>Dan Zhang<sup>1,2</sup>,</span>
+    <span>Lingling Li<sup>1,2*</sup>,</span>
+    <span>Long Sun<sup>1,2</sup>,</span>
+    <span>Licheng Jiao<sup>1,2</sup></span>
+  </div>
+  <div class="affiliations">
+    <sup>1</sup>School of Artificial Intelligence, Xidian University, Xi&rsquo;an, Shaanxi, China<br>
+    <sup>2</sup>The Key Laboratory of Intelligent Perception and Image Understanding of the Ministry of Education, Xi&rsquo;an, Shaanxi, China<br>
+    <sup>*</sup>Corresponding author
+  </div>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://github.com/Man-PaperRejected/SOAR" target="_blank" rel="noopener">Code (GitHub)</a>
+    <a class="btn" href="https://huggingface.co/asdfsczxca/SOAR" target="_blank" rel="noopener">Models (Hugging Face)</a>
+    <a class="btn" href="https://huggingface.co/datasets/asdfsczxca/SOAR" target="_blank" rel="noopener">Data &amp; Embeddings (HF)</a>
+    <a class="btn" href="#citation">BibTeX</a>
+  </div>
+</header>
+
+<section id="abstract" class="alt">
+  <div class="container">
+    <div class="narrow">
+      <h2>Abstract</h2>
+      <p>
+        Open-Vocabulary Object Detection (OVOD) shows promise in remote sensing, yet aerial imagery introduces distinct challenges: dominant and heterogeneous backgrounds, sparse annotations, limited category semantics, and complex semi-supervised training pipelines.
+      </p>
+      <p>
+        We propose <strong>SOAR</strong> (Semi-Supervised Open-Vocabulary Aerial Object Detection via Dual-Aware Enhanced Prior Denoising), which explicitly models per-scene background tokens to indirectly construct foreground priors, enhances proposal queries with both foreground prior locations and linguistic semantics, and reuses the contrastive denoising (CDN) decoder as a <strong>Refiner</strong> to denoise foreground priors into pseudo-labels&mdash;removing the need for a separate EMA teacher network. Coupled with offline multi-granular label expansion and aggregation, SOAR achieves <strong>68.5% mAP</strong> and <strong>55.9% HM</strong> on DIOR, and <strong>74.5% Base / 29.5% Novel / 42.3% HM</strong> on DOTA.
+      </p>
+    </div>
+    <figure class="compact">
+      <img src="assets/fig1_teaser.png" alt="SOAR vs Teacher-Student Semi-DETR paradigm">
+      <figcaption>
+        <strong>Figure 1.</strong> Comparison between the conventional Teacher&ndash;Student semi-supervised DETR paradigm (a) and SOAR (b). Instead of maintaining a separate EMA teacher, SOAR reuses the denoising (DN) module as a Refiner (RF) to denoise extracted foreground priors into pseudo-labels.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="method">
+  <div class="container">
+    <h2>Method Overview</h2>
+    <p class="narrow" style="margin-left:0;">
+      SOAR integrates four components into a unified DETR-based open-vocabulary aerial detector (Swin-T visual backbone + RemoteCLIP text encoder) trained in two stages.
+    </p>
+
+    <figure>
+      <img src="assets/fig2_arch.png" alt="Overall architecture of SOAR">
+      <figcaption>
+        <strong>Figure 2.</strong> Overall architecture of SOAR, comprising (1) Multi-Granular Label (MGL) offline expansion and aggregation, (2) Dynamic Background Representation (DBR), (3) Dual-Aware Query Enhancement (DAQE), and (4) Foreground prior box extraction and Refiner-based prior denoising for semi-supervised learning.
+      </figcaption>
+    </figure>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">1. Dynamic Background Representation (DBR)</div>
+        <p>
+          Divides image features into 3&times;3 spatial regions and initializes 9 region-specific learnable background tokens via regional global average pooling with region-exclusive attention masks. Multi-scale foreground prior maps are derived indirectly by inverting the cosine similarity between image features and background tokens, supervised by Gaussian center responses.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-title">2. Dual-Aware Query Enhancement (DAQE)</div>
+        <p>
+          Combines a <strong>Prior-Aware Query Selector (PAQS)</strong> that filters proposal queries using local peaks on the foreground prior map with a <strong>Language-Aware Query Enhancer (LAQE)</strong> that applies bidirectional Image-to-Text and Text-to-Image cross-attention to infuse semantic context.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-title">3. Prior Refinement Based Denoising (Refiner)</div>
+        <p>
+          Extracts candidate prior boxes from the foreground prior map (Gaussian smoothing, gamma enhancement, Otsu thresholding, and noise injection) and repurposes the CDN decoder as a Refiner to denoise them into pseudo-labels for Stage-2 semi-supervised training.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-title">4. Multi-Granular Label Generation (MGL)</div>
+        <p>
+          Offline constructs hierarchical label groups (<em>superordinate</em>, <em>original</em>, and <em>alternative</em> labels) for each aerial category, encodes them with RemoteCLIP, and aggregates them into enriched class embeddings.
+        </p>
+      </div>
+    </div>
+
+    <figure class="compact">
+      <img src="assets/fig3_daqe.png" alt="Architecture of Dual-Aware Query Enhancement (DAQE)">
+      <figcaption>
+        <strong>Figure 3.</strong> Architecture of Dual-Aware Query Enhancement (DAQE). PAQS selects proposal queries closer to foreground prior peaks, and LAQE infuses selected queries with language information via bidirectional cross-attention.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="results" class="alt">
+  <div class="container">
+    <h2>Experimental Results</h2>
+
+    <h3>Main Results on DIOR (16 Base + 4 Novel, HBB IoU = 0.5)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Source</th>
+            <th>Detector</th>
+            <th>mAP</th>
+            <th>mAP-base</th>
+            <th>mAP-novel</th>
+            <th>HM</th>
+            <th>APO</th>
+            <th>BC</th>
+            <th>GTF</th>
+            <th>WM</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>ViLD</td><td>ICLR21</td><td>Faster R-CNN</td><td>45.7</td><td>53.8</td><td>14.2</td><td>22.4</td><td>9.1</td><td>11.8</td><td>26.7</td><td>9.1</td></tr>
+          <tr><td>OV-DETR</td><td>ECCV22</td><td>Deformable DETR</td><td>54.0</td><td>62.6</td><td>19.9</td><td>30.2</td><td>29.1</td><td>19.7</td><td>25.6</td><td>5.2</td></tr>
+          <tr><td>Detic</td><td>ECCV22</td><td>CenterNet2</td><td>36.9</td><td>45.3</td><td>3.5</td><td>6.5</td><td>0.7</td><td>2.2</td><td>11.2</td><td>0.0</td></tr>
+          <tr><td>GroundingDINO</td><td>ECCV24</td><td>DINO</td><td>57.3</td><td>70.8</td><td>3.2</td><td>6.2</td><td>0.3</td><td>3.3</td><td>9.1</td><td>0.2</td></tr>
+          <tr><td>GLIP</td><td>CVPR22</td><td>GLIP</td><td>56.0</td><td>69.1</td><td>3.6</td><td>6.9</td><td>0.0</td><td>2.4</td><td>9.1</td><td>3.0</td></tr>
+          <tr><td>BARON</td><td>CVPR23</td><td>Faster R-CNN</td><td>50.6</td><td>59.8</td><td>15.3</td><td>24.4</td><td>14.1</td><td>16.6</td><td>30.4</td><td>0.1</td></tr>
+          <tr><td>YOLO-World</td><td>CVPR24</td><td>YOLOv8-M</td><td>57.7</td><td>70.2</td><td>8.0</td><td>14.4</td><td>0.0</td><td>19.8</td><td>12.2</td><td>0.0</td></tr>
+          <tr><td>CastDet</td><td>ECCV24</td><td>Faster R-CNN</td><td>61.6</td><td>65.7</td><td><strong>45.2</strong></td><td>53.6</td><td>45.4</td><td><strong>78.2</strong></td><td>41.3</td><td>15.9</td></tr>
+          <tr class="highlight"><td>SOAR (Ours)</td><td>AAAI26</td><td>DINO</td><td>68.5</td><td>74.3</td><td>44.9</td><td>55.9</td><td>49.8</td><td>70.2</td><td>42.1</td><td>17.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">
+      Table 1 from the paper. GZSD metrics: mAP, mAP-base, mAP-novel, HM. ZSD per-class AP50: APO (Airport), BC (Basketball-Court), GTF (Ground-Track-Field), WM (Wind Mill).
+    </p>
+
+    <h3>Main Results on DOTA (11 Base + 4 Novel, HBB IoU = 0.5)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Source</th>
+            <th>GZSD Base</th>
+            <th>GZSD Novel</th>
+            <th>GZSD HM</th>
+            <th>ZSD mAP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>RRFS</td><td>CVPR22</td><td>47.1</td><td>2.2</td><td>4.2</td><td>2.9</td></tr>
+          <tr><td>ContrastZSD</td><td>TPAMI22</td><td>41.6</td><td>2.8</td><td>5.2</td><td>6.0</td></tr>
+          <tr><td>DescReg</td><td>AAAI24</td><td>68.7</td><td>4.7</td><td>8.8</td><td>8.5</td></tr>
+          <tr><td>GroundingDINO</td><td>ECCV24</td><td>66.0</td><td>5.8</td><td>10.6</td><td>7.9</td></tr>
+          <tr><td>CastDet</td><td>ECCV24</td><td>60.3</td><td>29.2</td><td>39.3</td><td>29.2</td></tr>
+          <tr class="highlight"><td>SOAR (Ours)</td><td>AAAI26</td><td>74.5</td><td>29.5</td><td>42.3</td><td>30.1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Table 2 from the paper.</p>
+
+    <h3>Ablation Studies on DIOR</h3>
+    <div class="ablation-grid">
+      <div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>PAQS</th><th>LAQE</th><th>mAP</th><th>Base</th><th>Novel</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>&mdash;</td><td>&mdash;</td><td>45.7</td><td>67.9</td><td>28.2</td></tr>
+              <tr><td>&#10003;</td><td>&mdash;</td><td>48.4</td><td>69.1</td><td>29.6</td></tr>
+              <tr><td>&mdash;</td><td>&#10003;</td><td>67.7</td><td>73.2</td><td>42.8</td></tr>
+              <tr class="highlight"><td>&#10003;</td><td>&#10003;</td><td>68.5</td><td>74.3</td><td>44.9</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Table 6: Ablation on DAQE (PAQS &amp; LAQE).</p>
+      </div>
+
+      <div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>BG Token Init</th><th>mAP</th><th>Base</th><th>Novel</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Random</td><td>67.1</td><td>74.2</td><td>42.2</td></tr>
+              <tr><td>GAP</td><td>67.9</td><td>74.3</td><td>43.1</td></tr>
+              <tr><td>GAP<sub>area</sub></td><td>68.5</td><td>74.3</td><td>43.9</td></tr>
+              <tr class="highlight"><td>GAP<sub>area</sub> + Pos</td><td>68.5</td><td>74.3</td><td>44.9</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Table 7: Background token initialization.</p>
+      </div>
+
+      <div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>MGL Aggregation</th><th>mAP</th><th>Base</th><th>Novel</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Original only (1.0 / 0)</td><td>68.1</td><td>74.3</td><td>42.3</td></tr>
+              <tr><td>Random</td><td>67.3</td><td>74.1</td><td>43.6</td></tr>
+              <tr><td>Global Max</td><td>68.3</td><td>74.3</td><td>43.8</td></tr>
+              <tr class="highlight"><td>Weighted (0.5 / 0.5)</td><td>68.5</td><td>74.3</td><td>44.9</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Table 5: Multi-Granular Label aggregation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visualizations">
+  <div class="container">
+    <h2>Qualitative Visualizations</h2>
+    <figure>
+      <img src="assets/fig4_det.png" alt="Detection results on seen and unseen aerial categories">
+      <figcaption>
+        <strong>Figure 4.</strong> Detection results across seen and unseen (Airport, Basketball-Court, Ground-Track-Field, Wind Mill, Swimming-Pool, Helicopter) aerial object categories.
+      </figcaption>
+    </figure>
+    <figure class="compact">
+      <img src="assets/fig6_prior_map.png" alt="Multi-scale unseen category foreground prior maps">
+      <figcaption>
+        <strong>Figure 6.</strong> Unseen category foreground prior maps across scales: (a) original image, (b) high-level semantic prior map, (c) mid-level semantic prior map, (d) low-level semantic prior map, and (e) weighted prior map.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="citation" class="alt">
+  <div class="container">
+    <div class="narrow">
+      <h2>Citation</h2>
+      <p>If you find SOAR useful in your research, please consider citing our AAAI 2026 paper:</p>
+      <div class="bib-box">
+        <button class="copy-btn" type="button" onclick="copyBib()">Copy</button>
+        <pre id="bibtex">@inproceedings{liu2026soar,
+  title     = {SOAR: Semi-Supervised Open-Vocabulary Aerial Object Detection via Dual-Aware Enhanced Prior Denoising},
+  author    = {Liu, Xu and Huang, Yihong and Zhang, Dan and Li, Lingling and Sun, Long and Jiao, Licheng},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
+  pages     = {7332--7340},
+  year      = {2026}
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  SOAR &middot; AAAI 2026 &middot; <a href="https://github.com/Man-PaperRejected/SOAR" target="_blank" rel="noopener">GitHub</a> &middot; <a href="https://huggingface.co/asdfsczxca/SOAR" target="_blank" rel="noopener">Hugging Face</a>
+</footer>
+
+<script>
+function copyBib() {
+  const text = document.getElementById('bibtex').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = 'Copied';
+    setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "dataset": "DOTA",
+  "labels": [
+    {"name": "large-vehicle", "superordinate": "road vehicle", "alternatives": ["truck", "bus", "heavy vehicle"]},
+    {"name": "swimming-pool", "superordinate": "recreational facility", "alternatives": ["pool", "outdoor swimming pool"]},
+    {"name": "helicopter", "superordinate": "aircraft", "alternatives": ["chopper", "rotorcraft"]},
+    {"name": "bridge", "superordinate": "transport infrastructure", "alternatives": ["road bridge", "river crossing"]},
+    {"name": "airplane", "superordinate": "aircraft", "alternatives": ["aeroplane", "plane", "fixed-wing aircraft"]},
+    {"name": "ship", "superordinate": "watercraft", "alternatives": ["vessel", "boat", "large ship"]},
+    {"name": "soccer-ball-field", "superordinate": "sports field", "alternatives": ["soccer field", "football pitch"]},
+    {"name": "basketball-court", "superordinate": "sports court", "alternatives": ["basketball field", "outdoor basketball court"]},
+    {"name": "ground-track-field", "superordinate": "sports field", "alternatives": ["running track", "athletics track field"]},
+    {"name": "small-vehicle", "superordinate": "road vehicle", "alternatives": ["car", "sedan", "small automobile"]},
+    {"name": "harbor", "superordinate": "maritime facility", "alternatives": ["port", "dock", "pier"]},
+    {"name": "baseball-field", "superordinate": "sports field", "alternatives": ["baseball diamond", "ballpark"]},
+    {"name": "tennis-court", "superordinate": "sports court", "alternatives": ["tennis field", "outdoor tennis court"]},
+    {"name": "roundabout", "superordinate": "road junction", "alternatives": ["traffic circle", "rotary intersection"]},
+    {"name": "storage-tank", "superordinate": "industrial container", "alternatives": ["oil tank", "circular storage tank"]}
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "airport": {
+    "det_thr_init": 0.15,
+    "det_thr_final": 0.30,
+    "vlm_thr_init": 0.25,
+    "vlm_thr_final": 0.15,
+    "override_vlm_thr_init": 0.60,
+    "override_vlm_thr_final": 0.80
+  },
+  "basketball-court": {
+    "det_thr_init": 0.18,
+    "det_thr_final": 0.32,
+    "vlm_thr_init": 0.25,
+    "vlm_thr_final": 0.15,
+    "override_vlm_thr_init": 0.55,
+    "override_vlm_thr_final": 0.80
+  },
+  "ground-track-field": {
+    "det_thr_init": 0.18,
+    "det_thr_final": 0.30,
+    "vlm_thr_init": 0.20,
+    "vlm_thr_final": 0.10,
+    "override_vlm_thr_init": 0.55,
+    "override_vlm_thr_final": 0.80
+  },
+  "windmill": {
+    "det_thr_init": 0.15,
+    "det_thr_final": 0.30,
+    "vlm_thr_init": 0.25,
+    "vlm_thr_final": 0.15,
+    "override_vlm_thr_init": 0.60,
+    "override_vlm_thr_final": 0.80
+  }
+}

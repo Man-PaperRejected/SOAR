@@ -1,0 +1,25 @@
+{
+  "dataset": "DIOR",
+  "labels": [
+    {"name": "ground-track-field", "superordinate": "sports field", "alternatives": ["running track", "athletics field"]},
+    {"name": "stadium", "superordinate": "sports venue", "alternatives": ["arena", "sports stadium"]},
+    {"name": "dam", "superordinate": "water infrastructure", "alternatives": ["reservoir barrier", "hydraulic dam"]},
+    {"name": "chimney", "superordinate": "industrial structure", "alternatives": ["smokestack", "industrial chimney"]},
+    {"name": "storage-tank", "superordinate": "industrial container", "alternatives": ["oil tank", "circular storage tank"]},
+    {"name": "bridge", "superordinate": "transport infrastructure", "alternatives": ["road bridge", "river crossing"]},
+    {"name": "baseball-field", "superordinate": "sports field", "alternatives": ["baseball diamond", "ball field"]},
+    {"name": "small-vehicle", "superordinate": "road vehicle", "alternatives": ["car", "small automobile"]},
+    {"name": "trainstation", "superordinate": "railway facility", "alternatives": ["train station", "rail terminal"]},
+    {"name": "tennis-court", "superordinate": "sports court", "alternatives": ["tennis field", "outdoor tennis court"]},
+    {"name": "windmill", "superordinate": "energy infrastructure", "alternatives": ["wind turbine", "wind power generator"]},
+    {"name": "harbor", "superordinate": "maritime facility", "alternatives": ["port", "dock area"]},
+    {"name": "ship", "superordinate": "watercraft", "alternatives": ["vessel", "large boat"]},
+    {"name": "basketball-court", "superordinate": "sports court", "alternatives": ["basketball field", "outdoor basketball court"]},
+    {"name": "Expressway-Service-area", "superordinate": "road facility", "alternatives": ["highway service area", "motorway rest area"]},
+    {"name": "airport", "superordinate": "aviation facility", "alternatives": ["airfield", "airport complex"]},
+    {"name": "overpass", "superordinate": "transport infrastructure", "alternatives": ["flyover", "road overpass"]},
+    {"name": "airplane", "superordinate": "aircraft", "alternatives": ["aeroplane", "fixed-wing aircraft"]},
+    {"name": "Expressway-toll-station", "superordinate": "road facility", "alternatives": ["highway toll station", "toll plaza"]},
+    {"name": "golf-field", "superordinate": "sports field", "alternatives": ["golf course", "golf fairway"]}
+  ]
+}
